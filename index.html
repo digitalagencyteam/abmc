@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABMC — Audit technique &amp; SEO du site</title>
+<meta name="description" content="Audit interne du site abmc.fr : technique, performance, sécurité, référencement Google et visibilité dans les IA. Constat et preuves.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/mascot/head.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="burst-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35ABFF"/><stop offset="1" stop-color="#9ED7FF"/></linearGradient>
+    <linearGradient id="ribbon-g" gradientUnits="userSpaceOnUse" x1="0" y1="420" x2="1200" y2="40">
+      <stop offset="0%" stop-color="#071E38"/><stop offset="11%" stop-color="#07365C"/><stop offset="15%" stop-color="#064878"/><stop offset="30%" stop-color="#008AC7"/><stop offset="40%" stop-color="#41D5FF"/><stop offset="44%" stop-color="#CEF8FF"/><stop offset="47%" stop-color="#86ECFF"/><stop offset="50%" stop-color="#086694"/><stop offset="55%" stop-color="#062B4D"/><stop offset="64%" stop-color="#075A8A"/><stop offset="76%" stop-color="#12B5F1"/><stop offset="83%" stop-color="#94EEFF"/><stop offset="87%" stop-color="#D9FAFF"/><stop offset="91%" stop-color="#22B8ED"/><stop offset="100%" stop-color="#073D67"/>
+    </linearGradient>
+    <symbol id="burst" viewBox="0 0 200 200"><path d="M108 0 116 66 164 22 134 80 200 70 140 104 192 150 124 126 122 200 98 132 58 186 74 122 0 132 62 98 10 52 78 72 62 10 96 64Z" fill="url(#burst-g)"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress"></div>
+
+<header class="top">
+  <a class="brand" href="#debut"><img src="img/mascot/head.svg" alt="" width="27" height="24"><span>Audit ABMC</span></a>
+  <span class="doc">Technique + SEO + IA · usage interne</span>
+  <span class="client">abmc.fr</span>
+</header>
+
+<nav class="dots" aria-label="Sections">
+  <a href="#debut"><span>Début</span></a>
+  <a href="#constat"><span>Constat</span></a>
+  <a href="#concurrence"><span>Concurrents</span></a>
+  <a href="#technique"><span>Technique</span></a>
+  <a href="#seo"><span>SEO &amp; IA</span></a>
+  <a href="#preuves"><span>Preuves</span></a>
+  <a href="#besoins"><span>Ce qu'il faut</span></a>
+</nav>
+
+<nav class="dots-m" aria-label="Sections (mobile)">
+  <a href="#debut">Début</a>
+  <a href="#constat">Constat</a>
+  <a href="#concurrence">Concurrents</a>
+  <a href="#technique">Technique</a>
+  <a href="#seo">SEO &amp; IA</a>
+  <a href="#preuves">Preuves</a>
+  <a href="#besoins">Ce qu'il faut</a>
+</nav>
+
+<!-- 1. DEBUT -->
+<section class="hero" id="debut">
+  <div class="wrap hero-top">
+    <span class="duo rv">Audit interne · constat, technique, SEO et IA</span>
+    <h1 class="rv d1">Le site ABMC<span class="lt">est petit et simple — donc peu de casse, mais aussi peu de base pour le référencement</span></h1>
+    <p class="sub rv d2">Ce document réunit le constat (où le site est visible, où il ne l'est pas), le détail technique (serveur, vitesse, sécurité, code) et ce que disent Google et les IA sur ABMC aujourd'hui. Avec 8 pages et aucune extension lourde, le site a mécaniquement peu de points de rupture techniques — l'essentiel des soucis trouvés ici tient en quelques lignes, pas en centaines. Ce qui manque, c'est tout ce qui permettrait à Google et aux internautes de bien lire ce que le site propose, et de le trouver en dehors de Calais.</p>
+  </div>
+  <div class="hero-stage">
+    <svg class="ribbon" viewBox="0 0 1280 560" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C260 205 610 235 800 120C880 70 930 30 980 0H1280V430C1020 480 760 540 520 552C330 562 160 548 0 520Z" fill="url(#ribbon-g)"/></svg>
+    <svg class="burst burst-hero" aria-hidden="true"><use href="#burst"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+      <div class="hstats">
+        <div class="dark rv d2"><b class="grad">8</b><span>pages sur tout le site — un petit site, donc peu de surface à erreurs</span></div>
+        <div class="dark rv d2"><b class="grad">127</b><span>requêtes au chargement, 2,1 Mo transférés / 4,3 Mo de ressources</span></div>
+        <div class="dark rv d3"><b class="grad">83 / 93</b><span>score Lighthouse performance, mobile / ordinateur (sur 100)</span></div>
+        <div class="dark rv d3"><b class="grad">D</b><span>note Security Headers — un seul en-tête de sécurité sur six est en place</span></div>
+      </div>
+        <a class="btn rv d4" href="#constat">Voir le constat</a>
+      </div>
+      <div class="mascot rv d2"><img src="img/mascot/startie.svg" alt="La mascotte : une étoile noire à cravate bleue" width="320" height="345"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CONSTAT -->
+<section id="constat">
+  <div class="wrap">
+    <span class="tag rv">Où en est le site</span>
+    <h2 class="rv">1ʳᵉ place à Calais<span class="lt">invisible sur le reste de la côte</span></h2>
+    <div class="line"></div>
+
+    <div class="grid g3">
+      <div class="dark kpi rv"><img class="gi" src="img/icons/target.webp" alt="" width="72" height="72" loading="lazy"><span class="k">À Calais</span><b>1ʳᵉ</b><p>place sur Google, sur la carte Google et dans les réponses de ChatGPT, Perplexity et le Mode IA de Google pour « réparation moteur électrique calais ».</p></div>
+      <div class="dark kpi bad rv d1"><img class="gi" src="img/icons/search.webp" alt="" width="72" height="72" loading="lazy"><span class="k">Dunkerque, Boulogne, Saint-Omer</span><b>0 / 3</b><p>villes où abmc.fr apparaît en première page Google — le site n'y est nulle part, seule la carte Google existe parfois.</p></div>
+      <div class="dark kpi bad rv d2"><img class="gi" src="img/icons/chart.webp" alt="" width="72" height="72" loading="lazy"><span class="k">Poids de liens (Ahrefs)</span><b>DR 0,6</b><p>682 domaines référents, mais 17 des 20 plus lourds sont du spam automatique. Le DR est passé de 1,1 à 0,6 en un mois.</p></div>
+    </div>
+
+    <div class="peek-host v-host rv">
+      <img class="peek" src="img/mascot/peek.svg" alt="" width="120" height="103" loading="lazy">
+    <div class="dark verdict">
+      <p><b>En clair :</b> à Calais même, ABMC tient la première place — en grande partie grâce à l'ancienneté du site, à sa carte Google et à son nom, pas à son contenu (très peu de texte, on l'a vu dans la partie technique). Dès qu'on sort de Calais, le site n'existe plus pour Google ni pour les IA : aucune page sur Dunkerque, Boulogne-sur-Mer ou Saint-Omer, alors que les clients les plus importants cités sur le site (ArcelorMittal, port de Dunkerque, EDF Gravelines) sont justement dans cette zone.</p>
+    </div>
+    </div>
+
+    <h3 class="rv sub-h" style="margin-top:36px">Par requête (Google.fr, carte Google, relevé manuel)</h3>
+    <div class="tablewrap rv" style="margin-top:14px">
+      <table class="citytable">
+        <tr><th>Requête</th><th>Google</th><th>Carte Google</th><th>Qui passe devant</th></tr>
+        <tr><td><b>réparation moteur électrique calais</b></td><td>1ʳᵉ place</td><td>1 sur 3</td><td>plus loin : Gressier, PMI</td></tr>
+        <tr><td>bobinage moteur électrique calais</td><td>hors 1ʳᵉ page</td><td>1ʳᵉ place</td><td>catalogues : PagesJaunes, CCI Business</td></tr>
+        <tr><td>abmc calais</td><td>1ʳᵉ place</td><td>—</td><td>—</td></tr>
+        <tr><td>bobinage moteur dunkerque</td><td>non visible</td><td>3ᵉ (sur « bobinage »)</td><td>seibo.fr 1ᵉʳ, catalogues, Berthomé</td></tr>
+        <tr><td>réparation moteur électrique dunkerque</td><td>non visible</td><td>non (trottinettes, garages)</td><td>catalogues, SEIBO</td></tr>
+        <tr><td>réparation moteur électrique boulogne-sur-mer</td><td>non visible</td><td>2ᵉ (sur « bobinage »)</td><td>catalogues, électriciens, moteurs de bateau ; aperçu IA : « atelier non visible »</td></tr>
+        <tr><td>bobinage moteur saint-omer</td><td>non visible</td><td>2ᵉ (sur « bobinage »)</td><td>résultats hors sujet : garages, offres d'emploi</td></tr>
+        <tr><td>rebobinage moteur électrique pas-de-calais</td><td>non visible</td><td>—</td><td>que des catalogues, aucun site d'atelier</td></tr>
+        <tr><td>réparation moteur atex nord</td><td>non visible</td><td>—</td><td>catalogues, PagesJaunes</td></tr>
+        <tr><td>équilibrage dynamique rotor nord pas de calais</td><td>non visible</td><td>—</td><td>catalogues, une société de mécanique normande</td></tr>
+        <tr><td>moteur électrique occasion calais</td><td>non visible</td><td>—</td><td>petites annonces, catalogues</td></tr>
+      </table>
+    </div>
+    <p class="note2 rv">Dans le Google Trends sur « bobinage moteur », la région Nord-Pas-de-Calais arrive 20ᵉ sur 21 — la demande locale est faible partout, pas seulement pour ABMC.</p>
+
+    <h3 class="rv sub-h" style="margin-top:36px">Fiche Google Maps &amp; voisines les plus proches</h3>
+    <div class="tablewrap rv" style="margin-top:14px">
+      <table class="metrics-table">
+        <tr><th>Fiche</th><th>Note</th><th>Revendiquée</th><th>Ville</th></tr>
+        <tr><td><b>ABMC</b></td><td>4,6 (18 avis), dernier avis il y a ~2 ans</td><td class="bad">non</td><td>Calais</td></tr>
+        <tr><td>Ets Gressier &amp; Fils</td><td>4,6 (11)</td><td class="bad">non</td><td>Calais, même rue</td></tr>
+        <tr><td>Pôle Moteurs Industriels (PMI)</td><td>4,8 (12)</td><td class="ok">oui</td><td>Calais</td></tr>
+        <tr><td>I-Procent Littoral</td><td>5,0 (4)</td><td>non vérifié</td><td>Saint-Martin-Boulogne</td></tr>
+        <tr><td>S.D.B Société de Bobinage</td><td>5,0 (4)</td><td>non vérifié</td><td>Verquin, près de Béthune</td></tr>
+        <tr><td>Atelier Bobinage Berthomé</td><td>4,9 (7)</td><td>non vérifié</td><td>Dunkerque</td></tr>
+      </table>
+      <p class="note2" style="padding:0 2px 14px">La fiche ABMC n'est pas revendiquée par le propriétaire (bouton « Revendiquer cet établissement » toujours actif). Les horaires affichés sur la carte (16h30) ne correspondent pas à ceux du site (17h00).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CONCURRENCE -->
+<section id="concurrence">
+  <div class="wrap">
+    <svg class="burst b-r" aria-hidden="true"><use href="#burst"/></svg>
+    <span class="tag rv">Qui est autour</span>
+    <h2 class="rv">Les ateliers voisins<span class="lt">personne n'a de pages par ville ni de données structurées</span></h2>
+    <div class="line"></div>
+    <div class="tablewrap rv">
+      <table class="proptable">
+        <tr><th>Atelier</th><th>Où</th><th>Site et point fort</th><th>Ce qui manque</th></tr>
+        <tr><td colspan="4" style="background:rgba(53,171,255,.08)"><b>ABMC</b></td></tr>
+        <tr><td></td><td>Calais</td><td class="what">domaine ancien, 1ᵉʳ à Calais, équilibrage jusqu'à 9 t, Saqr-ATEX dans la liste INERIS, clients prestigieux</td><td>texte, pages, villes, avis récents</td></tr>
+        <tr><td><b>Pôle Moteurs Industriels</b></td><td>Calais</td><td class="what">« 7/7 et 24/24 » affiché, enlèvement hebdomadaire, partenaire Leroy-Somer et KSB, fiche revendiquée</td><td>équilibrage et clients nommés introuvables sur le site</td></tr>
+        <tr><td><b>Ets Gressier &amp; Fils</b></td><td>Calais, même rue</td><td class="what">cité à la place d'ABMC dans l'aperçu IA à Calais ; Perplexity évoque des interventions urgentes</td><td>fiche Google non revendiquée</td></tr>
+        <tr><td><b>SEIBO</b></td><td>réseau, siège dans l'Oise</td><td class="what">1ᵉʳ sur Google pour « bobinage moteur dunkerque », « 24h/24 et 7j/7 » sur le site, DR 8, cité par le Mode IA pour Dunkerque</td><td>absent de la carte à Calais</td></tr>
+        <tr><td><b>Berthomé</b></td><td>Dunkerque</td><td class="what">4,9 sur la carte, premier à Dunkerque</td><td>la fiche n'a pas de site</td></tr>
+        <tr><td><b>EMCS (Eiffage)</b></td><td>Dunkerque</td><td class="what">cité premier par ChatGPT pour une réparation urgente à Dunkerque, Saqr-ATEX</td><td>— (grande entreprise de service, pas un atelier comparable)</td></tr>
+        <tr><td><b>Texime</b></td><td>Thiant, près de Valenciennes</td><td class="what">cité par l'IA pour l'ATEX et l'équilibrage</td><td>loin de la côte</td></tr>
+      </table>
+    </div>
+    <div class="dark verdict rv" style="margin-top:16px">
+      <p><b>Comment on reprend l'avantage :</b> à Calais, on garde la première place et on ajoute ce que PMI et Gressier n'ont pas — équilibrage, ATEX avec numéro de certificat, clients, études de cas. À Dunkerque, on dispute la place à SEIBO et aux catalogues avec une page ville, une fiche Google à jour et des cas locaux. Boulogne-sur-Mer et Saint-Omer sont presque vides de concurrence — c'est là qu'on peut avancer avec le moins d'effort.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TECHNIQUE -->
+<section id="technique">
+  <div class="wrap">
+    <span class="tag rv">Technique, performance &amp; sécurité</span>
+    <img class="side-mascot rv" src="img/mascot/head.svg" alt="" width="150" height="136" loading="lazy">
+    <h2 class="rv">Ce qui tourne sous le capot<span class="lt">et ce qu'il manque pour que Google comprenne le site</span></h2>
+    <div class="line"></div>
+
+    <div class="callout rv"><b>Pourquoi aussi peu de problèmes :</b> le site ne fait que 8 pages, repose sur un seul thème Joomla sans surcouche lourde, et n'embarque pas de plugins exotiques. Un gros site de 30+ pages avec plusieurs constructeurs de pages accumule mécaniquement plus d'erreurs. Ici, la liste de ce qui casse vraiment est courte — ce qui domine, c'est plutôt ce qui n'a jamais été rempli (balises, sitemap, analytics, fiches), traité plus bas.</div>
+
+    <div class="dark panel rv">
+      <span class="sub-lbl">Serveur et CMS</span>
+      <p>Le site tourne sous Joomla, thème/gabarit <code>curb_appeal</code> (famille de templates responsive de type S5/Vertex). Hébergement nginx derrière Plesk. Le serveur répond avec deux en-têtes <code>X-Powered-By</code> distincts : <code>PHP/8.4.28</code> et <code>PleskLin</code> — la version exacte de PHP et le panneau d'hébergement sont donc visibles publiquement. Les réponses du serveur portent <code>Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0</code> : aucune page n'est mise en cache côté navigateur, chaque visite retélécharge tout.</p>
+    </div>
+
+    <div class="dark panel rv d1">
+      <span class="sub-lbl">Scripts et styles</span>
+      <p>Habillage classique jQuery (3.7.1) + Bootstrap (5.3.8), ce dernier chargé en une dizaine de petits fichiers séparés par composant (<code>alert</code>, <code>button</code>, <code>carousel</code>, <code>collapse</code>, <code>dropdown</code>, <code>modal</code>, <code>offcanvas</code>, <code>popover</code>, <code>scrollspy</code>, <code>tab</code>, <code>toast</code>) plutôt qu'en un seul bundle, plus les scripts du gabarit S5 (menu, barre responsive, diaporama). Aucune bibliothèque d'analytics ou de tracking n'est chargée — cohérent avec l'absence d'outil de mesure constatée côté contenu.</p>
+      <p style="margin-top:10px">Côté styles : 20 requêtes CSS — Bootstrap (défaut + responsive), Font Awesome, Ionicons, trois familles Google Fonts chargées séparément (Poppins, Roboto Slab, Roboto/Google Sans Text), plus une demi-douzaine de fichiers du gabarit S5. Les images sont en PNG/JPG/SVG classiques, sans variante par navigateur : passer par des balises <code>&lt;picture&gt;</code> avec plusieurs <code>&lt;source&gt;</code> permettrait de servir un format plus léger selon le navigateur, sans toucher au rendu.</p>
+    </div>
+
+    <div class="dark panel rv d2">
+      <span class="sub-lbl">Vitesse (Google Lighthouse / PageSpeed, page d'accueil)</span>
+      <table class="metrics-table">
+        <tr><th></th><th>Mobile</th><th>Ordinateur</th><th>Objectif Google</th></tr>
+        <tr><td>Performance</td><td class="bad">83 / 100</td><td class="ok">93 / 100</td><td>90+</td></tr>
+        <tr><td>Accessibilité</td><td colspan="2">85 / 100</td><td>90+</td></tr>
+        <tr><td>Bonnes pratiques</td><td colspan="2">73 / 100</td><td>90+</td></tr>
+        <tr><td>SEO (technique)</td><td colspan="2">92 / 100</td><td>90+</td></tr>
+        <tr><td>Premier affichage (FCP)</td><td class="bad">3,2 s</td><td class="ok">0,9 s</td><td>≤ 1,8 s</td></tr>
+        <tr><td>Premier bloc visible (LCP)</td><td class="bad">3,7 s</td><td class="ok">1,0 s</td><td>≤ 2,5 s</td></tr>
+        <tr><td>Décalage visuel (CLS)</td><td class="ok">0</td><td class="bad">0,122</td><td>≤ 0,1</td></tr>
+        <tr><td>Poids de la page</td><td colspan="2">2,1 Mo transférés / 4,3 Mo réels, 127 requêtes</td><td>—</td></tr>
+        <tr><td>Chargement complet</td><td colspan="2">DOMContentLoaded 878 ms, chargement total 1,75 s, onglet Réseau fermé à 1,2 min</td><td>—</td></tr>
+      </table>
+      <p style="margin-top:14px;font-size:15px"><b>À lire ensemble :</b> le mobile est correct (83) mais reste sous l'objectif, surtout sur le premier affichage (3,2 s) ; l'ordinateur dépasse l'objectif en vitesse pure (93) mais perd des points sur la stabilité visuelle (CLS 0,122 — des éléments qui bougent pendant le chargement).</p>
+    </div>
+
+    <div class="dark panel rv d3">
+      <span class="sub-lbl">Pistes d'amélioration relevées par Lighthouse</span>
+      <ul class="ok">
+        <li>Requêtes qui bloquent l'affichage : environ 440 ms à gagner.</li>
+        <li>Affichage des polices (font-display) : environ 100 ms à gagner.</li>
+        <li>Mise en cache efficace : environ 764 Ko à gagner — cohérent avec le <code>no-store, no-cache</code> vu plus haut.</li>
+        <li>Livraison des images : environ 449 Ko à gagner (pas de format moderne, pas de redimensionnement).</li>
+        <li>JavaScript ancien (legacy) : environ 3 Ko à gagner.</li>
+        <li>Minification CSS : environ 2 Ko à gagner.</li>
+        <li>Éléments d'image sans <code>width</code>/<code>height</code> explicites — cause possible du décalage visuel (CLS) sur ordinateur.</li>
+        <li>Causes de décalage visuel (layout shift) et arbre de dépendances réseau à vérifier en détail.</li>
+      </ul>
+    </div>
+
+    <div class="dark panel rv d4">
+      <span class="sub-lbl">Sur mobile et tactile</span>
+      <p>Le zoom par pincement est limité : la balise <code>viewport</code> utilise <code>maximum-scale</code> (ou l'équivalent <code>user-scalable="no"</code>) en dessous du seuil recommandé par Google — un visiteur ne peut pas zoomer confortablement. Deux écouteurs tactiles (<code>touchmove</code>, <code>touchstart</code>, repérés dans la console sur <code>main.js:510</code>) sont posés en mode bloquant plutôt que passif, ce qui peut ralentir le défilement sur mobile. Le numéro de téléphone est affiché en texte simple dans le bloc de contact — pas de lien <code>tel:</code>, impossible à composer d'un tap.</p>
+    </div>
+
+    <div class="dark panel rv d1">
+      <span class="sub-lbl">Accessibilité — 85/100</span>
+      <ul class="ok">
+        <li>Zoom limité par la balise <code>viewport</code> (voir ci-dessus).</li>
+        <li>L'iframe Google Maps intégrée sur la page n'a pas d'attribut <code>title</code>.</li>
+        <li>Des liens sans intitulé explicite pour les lecteurs d'écran.</li>
+      </ul>
+    </div>
+
+    <div class="dark panel rv d2">
+      <span class="sub-lbl">Bonnes pratiques — 73/100</span>
+      <ul class="ok">
+        <li>Le site dépose des cookies tiers — Lighthouse en détecte 8 ; en y regardant depuis l'onglet Stockage, c'est une bonne quinzaine de cookies du domaine <code>google.com</code> (authentification/mesure Google) qui arrivent avec l'iframe Google Maps intégrée en page d'accueil. Sans bannière de consentement sur le site, ce n'est pas conforme aux règles CNIL sur les cookies non essentiels.</li>
+        <li>Des problèmes sont remontés dans le panneau Issues de Chrome DevTools.</li>
+        <li>Des images sont servies en basse résolution par rapport à leur taille d'affichage.</li>
+      </ul>
+    </div>
+
+    <div class="dark panel rv d3">
+      <span class="sub-lbl">Sécurité — note D sur Security Headers (6 en-têtes vérifiés)</span>
+      <div class="chips">
+        <span class="on">Strict-Transport-Security ✓</span>
+        <span class="on">X-Content-Type-Options ✓</span>
+        <span class="off">Content-Security-Policy ✗</span>
+        <span class="off">X-Frame-Options ✗</span>
+        <span class="off">Referrer-Policy ✗</span>
+        <span class="off">Permissions-Policy ✗</span>
+      </div>
+      <p style="margin-top:14px">Seuls deux en-têtes sur six sont en place. Le serveur expose en clair la version de PHP (<code>PHP/8.4.28</code>) et le panneau d'hébergement (<code>PleskLin</code>) à qui regarde les en-têtes de réponse — une indication gratuite pour qui chercherait une faille connue de cette version. D'après le document SEO déjà produit en interne, la page de connexion à l'administration Joomla reste accessible sans restriction, et la version de Joomla est encore lisible via des fichiers de service du CMS.</p>
+    </div>
+
+    <div class="callout rv"><b>Validateur W3C :</b> environ 65 problèmes (erreurs + avertissements + informations) relevés sur la page d'accueil, et à peu près autant (60 à 68) sur les autres pages. L'essentiel : plusieurs sections du gabarit sans titre <code>h2</code>–<code>h6</code> (avertissement « Section lacks heading »), l'attribut <code>type="text/javascript"</code> posé sur les balises <code>&lt;script&gt;</code> alors qu'il est devenu inutile en HTML, et surtout : <b>le document ne contient aucun titre de niveau 1 (H1)</b> — confirmé à la fois par le validateur et par l'analyse SEO déjà faite en interne. Ce ne sont pas des erreurs de code lourdes ; c'est un site petit et simple, donc une liste courte — mais le H1 absent, lui, compte pour le référencement.
+    </div>
+
+    <div class="dark panel rv d4">
+      <span class="sub-lbl">Ce que le contenu et le code ne donnent pas à Google (déjà relevé dans l'analyse SEO interne)</span>
+      <ul class="ok">
+        <li>8 pages au total, environ 1 170 mots de contenu réel répartis sur 7 pages hors mentions légales (environ 110 mots sur la page d'accueil).</li>
+        <li>Aucun titre H1 et aucune balise meta description sur aucune des pages ; titre d'onglet générique sur l'accueil : « ABMC - Le Choix du Savoir-Faire - Accueil ».</li>
+        <li>Pas de carte du site (<code>sitemap.xml</code> renvoie une erreur 404), aucun outil d'analytics, aucune bannière de consentement cookies.</li>
+        <li>Aucune donnée structurée (schema.org) sur la page d'accueil ; sur les autres pages, seul le modèle générique du gabarit Joomla est présent, avec le slogan à la place du nom de l'entreprise, sans adresse ni téléphone.</li>
+        <li>Le téléphone est affiché en texte, non cliquable, sur l'ensemble du site.</li>
+        <li>Les certifications (MASE, AFAQ, Saqr-ATEX) sont montrées uniquement en image ; deux d'entre elles portent un texte alternatif erroné (« Certification MASE ») alors que les images affichées sont celles d'AFAQ et de Saqr-ATEX.</li>
+        <li><b>Point urgent :</b> le PDF du certificat Saqr-ATEX publié sur le site date de 2021 et indique une expiration au 10/07/2022. Le registre public INERIS (relevé le 21/08/2026) indique pourtant un certificat ABMC valide jusqu'au 10/01/2027. Écart à clarifier avec le client en priorité — un certificat visiblement expiré sur le site peut faire perdre un marché face à un client industriel qui vérifie les habilitations avant de commander.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SEO & IA -->
+<section id="seo">
+  <div class="wrap">
+    <svg class="burst b-l" aria-hidden="true"><use href="#burst"/></svg>
+    <span class="tag rv">Référencement &amp; visibilité IA</span>
+    <h2 class="rv">Ce qui bloque la croissance<span class="lt">hors Calais, et ce que voient les IA</span></h2>
+    <div class="line"></div>
+
+    <div class="dark panel rv">
+      <span class="sub-lbl">Ce qui manque pour sortir de Calais</span>
+      <ul>
+        <li>Aucune page dédiée à un service (équilibrage, ATEX, dépannage urgent, vente de moteurs) ni à une ville — tout est condensé sur une seule page.</li>
+        <li>La fiche Google Maps n'est pas revendiquée, les avis n'ont pas bougé depuis ~2 ans, pas de photo du propriétaire, horaires différents entre la carte et le site.</li>
+        <li>Les annuaires racontent autre chose : sur PagesJaunes, la fiche ABMC s'adresse aux particuliers (« accompagne les particuliers... chez vous »), sans avis, horaires à 16h30 ; une seconde fiche « A.B.M.C » existe rue des Oyats. Les aperçus IA citent PagesJaunes, CCI Business et Kompass comme sources.</li>
+        <li>Liens entrants presque inexistants et en grande partie du spam automatique (DR 0,6, 17 des 20 plus gros domaines référents en « .shop »/« .store »/« .xyz »).</li>
+        <li>Le nom de l'entreprise varie selon les sources : « A.B.M.C. », « ABMC - Le Choix du Savoir-Faire », « Atelier Bobinage Maintenance Calais A.B.M.C » — de quoi perdre les IA, qui peuvent confondre ABMC avec d'autres sociétés portant le même sigle (dont un atelier de bobinage à Louviers).</li>
+        <li>Pas d'adresses canoniques, les pages s'ouvrent sous plusieurs URL (avec slash, via /index.php, avec paramètres) ; plus d'une centaine d'anciennes adresses existent dans les archives web, dont 19 vérifiées renvoient une erreur 404.</li>
+      </ul>
+    </div>
+
+    <h3 class="rv sub-h" style="margin-top:36px">Ce que répondent les IA (ChatGPT, Perplexity, Mode IA et aperçus IA de Google)</h3>
+    <div class="tablewrap rv" style="margin-top:14px">
+      <table class="metrics-table">
+        <tr><th>Question</th><th>ChatGPT</th><th>Perplexity</th><th>Mode IA Google</th><th>Aperçu IA Google</th></tr>
+        <tr><td>Qui répare un moteur à Calais / Dunkerque ?</td><td class="ok">ABMC en 1ᵉʳ</td><td class="ok">ABMC en 1ᵉʳ</td><td>ABMC et PMI</td><td>2ᵉ après PMI sur « …calais », absent sur « réparation…calais »</td></tr>
+        <tr><td>Réparation ATEX / équilibrage lourd dans le Nord</td><td class="ok">ABMC en 1ᵉʳ, cite « jusqu'à 9 t » du site</td><td>n'a pas répondu</td><td class="bad">ABMC absent</td><td>—</td></tr>
+        <tr><td>Moteur en panne à Dunkerque, réparation urgente</td><td class="bad">ABMC absent (EMCS Eiffage, OMTD)</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Qui rebobine un moteur à Dunkerque ?</td><td>—</td><td>—</td><td class="bad">ABMC absent (SEIBO)</td><td>—</td></tr>
+        <tr><td>Où acheter un moteur neuf/occasion à Calais ou Boulogne ?</td><td class="ok">ABMC en 1ᵉʳ, cite le stock 0,09–250 kW</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Réparation moteur à Boulogne-sur-Mer</td><td>—</td><td>—</td><td>—</td><td class="bad">« atelier non visible »</td></tr>
+      </table>
+      <p class="note2" style="padding:0 2px 14px">Dès que la question porte sur Calais, ABMC ressort souvent en premier — les IA reprennent directement les informations du site. Sur Dunkerque et le dépannage urgent, ABMC n'apparaît nulle part. Sur l'ATEX et l'équilibrage, ChatGPT connaît ABMC mais le Mode IA de Google ne le cite pas : ce sont justement les sujets sans page dédiée sur le site.</p>
+    </div>
+
+    <h3 class="rv sub-h" style="margin-top:36px">Ce que les gens cherchent (France, volumes mensuels Ahrefs)</h3>
+    <div class="tablewrap rv" style="margin-top:14px">
+      <table class="metrics-table">
+        <tr><th>Requête</th><th>Recherches/mois</th></tr>
+        <tr><td>bobinage moteur</td><td>350</td></tr>
+        <tr><td>réparation moteur électrique (variantes)</td><td>150 + 300</td></tr>
+        <tr><td>analyse vibratoire</td><td>250</td></tr>
+        <tr><td>bobinage moteur électrique</td><td>250</td></tr>
+        <tr><td>réparation bobinage moteur électrique</td><td>150</td></tr>
+        <tr><td>rebobinage moteur prix</td><td>100</td></tr>
+        <tr><td>rebobinage de moteur électrique</td><td>90</td></tr>
+        <tr><td>moteur atex</td><td>80</td></tr>
+        <tr><td>dépannage moteur électrique</td><td>70</td></tr>
+        <tr><td>moteur électrique occasion</td><td>50</td></tr>
+        <tr><td>chaque requête + nom de ville</td><td>0 à 10, ou pas de donnée</td></tr>
+      </table>
+      <p class="note2" style="padding:0 2px 14px">Volumes modestes partout (marché B2B, zone peu peuplée) — mais un client industriel reste fidèle des années, et une seule commande régulière pèse plus que le nombre de visites.</p>
+    </div>
+
+    <div class="callout rv"><b>Comment on mesure :</b> les mêmes 10 questions sont reposées chaque mois à ChatGPT, Perplexity et au Mode IA de Google, et les aperçus IA sont revérifiés. Aujourd'hui ABMC ressort sur Calais et disparaît sur Dunkerque et le dépannage urgent — c'est ce suivi qui dira si ça change.</div>
+  </div>
+</section>
+
+<!-- 6. PREUVES -->
+<section id="preuves">
+  <div class="wrap">
+    <svg class="burst b-l" aria-hidden="true"><use href="#burst"/></svg>
+    <span class="tag rv">Captures d'écran</span>
+    <h2 class="rv">Ce que les outils montrent<span class="lt">directement, sans interprétation</span></h2>
+    <div class="line"></div>
+    <p class="lead rv">Mesuré directement sur abmc.fr en production : Chrome DevTools (onglets Réseau, Performance, Stockage), Google Lighthouse mobile et ordinateur, Security Headers et le validateur W3C.</p>
+
+    <div class="shots">
+      <figure class="shot rv"><div class="bar-top"><i></i><i></i><i></i>Lighthouse mobile — Google PageSpeed</div><img src="img/proof-lighthouse-mobile.jpg" alt="Score Lighthouse mobile : 83 performance, 85 accessibilité, 73 bonnes pratiques, 92 SEO"><figcaption><b>Mobile : 83 / 85 / 73 / 92</b>FCP 3,2 s, LCP 3,7 s, TBT 0 ms, CLS 0.</figcaption></figure>
+
+      <figure class="shot rv d1"><div class="bar-top"><i></i><i></i><i></i>Lighthouse ordinateur — Google PageSpeed</div><img src="img/proof-lighthouse-desktop.jpg" alt="Score Lighthouse ordinateur : 93 performance, 85 accessibilité, 73 bonnes pratiques, 92 SEO"><figcaption><b>Ordinateur : 93 / 85 / 73 / 92</b>FCP 0,9 s, LCP 1,0 s, TBT 0 ms, CLS 0,122.</figcaption></figure>
+
+      <figure class="shot rv d2"><div class="bar-top"><i></i><i></i><i></i>Lighthouse — pistes d'amélioration</div><img src="img/proof-lighthouse-insights.jpg" alt="Lighthouse Insights : requêtes bloquantes, cache, polices, livraison d'images, CSS"><figcaption><b>Pistes relevées</b>Requêtes bloquantes (440 ms), polices (100 ms), cache (764 Ko), images (449 Ko), JS ancien (3 Ko), CSS (2 Ko).</figcaption></figure>
+
+      <figure class="shot rv"><div class="bar-top"><i></i><i></i><i></i>DevTools → Performance, trace de chargement</div><img src="img/proof-performance-trace.jpg" alt="Trace de performance Chrome DevTools, marqueurs FCP/DCL/LCP"><figcaption><b>Trace de chargement</b>FCP, DCL et LCP tous atteints en moins d'1,2 s sur cette mesure ; 966 Ko en 1ʳᵉ partie, 67 Ko pour les polices Google.</figcaption></figure>
+
+      <figure class="shot rv d1"><div class="bar-top"><i></i><i></i><i></i>DevTools → Réseau, en-têtes de réponse</div><img src="img/proof-response-headers.jpg" alt="En-têtes HTTP de la page d'accueil : pas de cache, version PHP et Plesk visibles"><figcaption><b>En-têtes HTTP</b><code>Cache-Control: no-store, no-cache</code>, deux en-têtes <code>X-Powered-By</code> qui révèlent PHP 8.4.28 et PleskLin.</figcaption></figure>
+
+      <figure class="shot rv d2"><div class="bar-top"><i></i><i></i><i></i>securityheaders.com — scan abmc.fr</div><img src="img/proof-securityheaders.jpg" alt="Scan Security Headers : note D, quatre en-têtes de sécurité manquants"><figcaption><b>Note D sur 6 en-têtes</b>Strict-Transport-Security et X-Content-Type-Options présents ; CSP, X-Frame-Options, Referrer-Policy et Permissions-Policy absents.</figcaption></figure>
+
+      <figure class="shot rv d3"><div class="bar-top"><i></i><i></i><i></i>Validateur W3C — extrait</div><img src="img/proof-w3c-validator.jpg" alt="Avertissements du validateur W3C : sections sans titre, type JavaScript inutile, aucun H1"><figcaption><b>~65 problèmes sur la page d'accueil</b>Sections sans titre de niveau h2–h6, attribut <code>type</code> inutile sur les scripts, et « aucun titre de niveau 1 (H1) » sur le document.</figcaption></figure>
+
+      <figure class="shot rv"><div class="bar-top"><i></i><i></i><i></i>DevTools → Réseau, scripts chargés</div><img src="img/proof-network-js.jpg" alt="Liste des scripts JavaScript chargés par la page d'accueil"><figcaption><b>jQuery + Bootstrap par composant</b>jQuery 3.7.1, une dizaine de fichiers Bootstrap 5.3.8 séparés, scripts du gabarit S5.</figcaption></figure>
+
+      <figure class="shot rv d1"><div class="bar-top"><i></i><i></i><i></i>DevTools → Réseau, feuilles de style</div><img src="img/proof-network-css.jpg" alt="Liste des 20 fichiers CSS chargés par la page d'accueil"><figcaption><b>20 fichiers CSS</b>Bootstrap, Font Awesome, Ionicons et trois familles Google Fonts chargées séparément.</figcaption></figure>
+
+      <figure class="shot rv d2"><div class="bar-top"><i></i><i></i><i></i>DevTools → Réseau, résumé de la page</div><img src="img/proof-network-summary.jpg" alt="Résumé réseau : 127 requêtes, 2,1 Mo transférés, 4,3 Mo réels"><figcaption><b>127 requêtes, 2,1 Mo transférés (4,3 Mo réels)</b>DOMContentLoaded à 878 ms, chargement complet à 1,75 s ; l'onglet Réseau ne se ferme qu'à 1,2 min.</figcaption></figure>
+
+      <figure class="shot rv d3"><div class="bar-top"><i></i><i></i><i></i>Lighthouse — Bonnes pratiques, détail</div><img src="img/proof-best-practices.jpg" alt="Détail Bonnes pratiques Lighthouse : 8 cookies tiers détectés, images basse résolution"><figcaption><b>73/100</b>8 cookies tiers détectés, problèmes dans le panneau Issues, images servies en basse résolution.</figcaption></figure>
+
+      <figure class="shot rv"><div class="bar-top"><i></i><i></i><i></i>DevTools → Application, cookies du domaine abmc.fr</div><img src="img/proof-cookies.jpg" alt="Cookies du domaine abmc.fr : un seul cookie de session, HttpOnly et Secure"><figcaption><b>Côté abmc.fr : un seul cookie</b>Cookie de session technique, <code>HttpOnly</code> + <code>Secure</code>, sans date d'expiration fixe. Les autres cookies constatés dans le navigateur (domaine google.com) viennent de l'iframe Google Maps intégrée, pas du site lui-même.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. BESOINS -->
+<section id="besoins">
+  <div class="wrap">
+    <svg class="burst b-r" aria-hidden="true"><use href="#burst"/></svg>
+    <span class="tag rv">Ce dont on a besoin</span>
+    <h2 class="rv">Pour avancer<span class="lt">accès et une vérification urgente</span></h2>
+    <div class="line"></div>
+    <div class="grid g2">
+      <div class="dark need rv">
+        <span class="nn">1</span>
+        <div><img class="gi gi-sm" src="img/icons/gear.webp" alt="" width="56" height="56" loading="lazy"><b>Accès Joomla et hébergement</b><p>Pour corriger les en-têtes, le cache, le sitemap, la balise viewport et les données structurées.</p></div>
+      </div>
+      <div class="dark need rv d1">
+        <span class="nn">2</span>
+        <div><img class="gi gi-sm" src="img/icons/search.webp" alt="" width="56" height="56" loading="lazy"><b>Compte Google de l'entreprise</b><p>Pour créer Search Console et mettre en place un analytics conforme CNIL (avec bannière de consentement, vu les cookies tiers détectés).</p></div>
+      </div>
+    </div>
+
+    <div class="peek-host q-host rv" style="margin-top:28px"><img class="peek" src="img/mascot/peek.svg" alt="" width="120" height="103" loading="lazy">
+    <ul class="qlist">
+      <li><b style="color:#fff">Urgent :</b> quelle est la date réelle d'expiration du certificat Saqr-ATEX — celle du PDF sur le site (10/07/2022, expiré) ou celle du registre INERIS (10/01/2027) ? Le PDF à jour est à fournir avant toute communication sur ce point.</li>
+      <li>Les deux images de certification mal étiquetées (alt « Certification MASE ») montrent en réalité AFAQ et Saqr-ATEX — à corriger une fois les bons documents en main.</li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <svg class="burst f-b1" aria-hidden="true"><use href="#burst"/></svg>
+  <svg class="burst f-b2" aria-hidden="true"><use href="#burst"/></svg>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-k">Document de travail interne</p>
+      <h2>Audit ABMC<span class="lt">technique + SEO + IA</span></h2>
+      <a class="btn" href="#besoins">Voir ce qu'il faut</a>
+    </div>
+    <img class="foot-mascot" src="img/mascot/startie.svg" alt="" width="220" height="237" loading="lazy">
+  </div>
+  <div class="wrap foot-bar"><span class="foot-logo"><img src="img/mascot/head.svg" alt="" width="27" height="24">Audit ABMC</span><span>Technique · SEO · IA — document de travail interne</span></div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
